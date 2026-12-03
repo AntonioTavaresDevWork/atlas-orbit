@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'">
+  <link rel="stylesheet" href="settings.css">
+  <title>Atlas Orbit</title>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="../assets/icon.png" alt="">
+      <span>Atlas Orbit</span>
+    </div>
+    <nav>
+      <button class="nav active" data-page="bubbles" type="button">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><circle cx="12" cy="4.5" r="2"/><circle cx="19" cy="14.5" r="2"/><circle cx="5" cy="14.5" r="2"/></svg>
+        Bubbles
+      </button>
+      <button class="nav" data-page="shortcut" type="button">
+        <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/></svg>
+        Shortcut
+      </button>
+      <button class="nav" data-page="options" type="button">
+        <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+        Options
+      </button>
+    </nav>
+    <div class="side-foot">
+      <button id="preview" class="btn ghost wide" type="button">Preview bubbles</button>
+      <div id="status" class="status"></div>
+      <div id="version" class="version"></div>
+    </div>
+  </aside>
+
+  <main>
+    <!-- Bubbles -->
+    <section class="page active" id="page-bubbles">
+      <header class="page-head">
+        <div>
+          <h1>Bubbles</h1>
+          <div id="crumbs" class="crumbs"></div>
+        </div>
+        <div class="head-actions">
+          <button id="add-clip" class="btn primary" type="button">+ Clip</button>
+          <button id="add-group" class="btn" type="button">+ Group</button>
+        </div>
+      </header>
+      <div class="split">
+        <div class="list-wrap">
+          <ul id="list" class="list"></ul>
+        </div>
+        <div id="editor" class="editor"></div>
+      </div>
+    </section>
+
+    <!-- Shortcut -->
+    <section class="page" id="page-shortcut">
+      <header class="page-head">
+        <div>
+          <h1>Shortcut</h1>
+          <p class="sub">Press any of these, anywhere, to open your bubbles around the mouse.</p>
+        </div>
+      </header>
+      <div class="card">
+        <div id="triggers" class="triggers"></div>
+        <div id="recorder" class="recorder hidden">
+          <div class="pulse"></div>
+          <div>
+            <div class="rec-title">Press a key, a key combination, or a mouse button…</div>
+            <div class="rec-sub">Esc to cancel. Plain left and right clicks are ignored so you can still click around.</div>
+          </div>
+          <button id="rec-cancel" class="btn ghost" type="button">Cancel</button>
+        </div>
+        <div class="row-actions">
+          <button id="add-trigger" class="btn primary" type="button">+ Add shortcut</button>
+          <button id="reset-trigger" class="btn ghost" type="button">Restore default</button>
+        </div>
+        <div id="trigger-msg" class="msg"></div>
+      </div>
+      <div class="card soft">
+        <h3>Works with any input</h3>
+        <ul class="chips">
+          <li>Any key or combo with Ctrl / Alt / Shift / <span id="meta-name">Win</span></li>
+          <li>F13–F24</li>
+          <li>Media &amp; macro keys</li>
+          <li>Mouse 4 / Mouse 5 (side buttons)</li>
+          <li>Middle click</li>
+          <li class="win-only">Wheel tilt left / right</li>
+          <li>Modifier + click</li>
+        </ul>
+        <p class="hint">Mouse or keyboard with even more buttons (MB6, MB7, G-keys…)? Those usually only exist inside the
+          device's own software. In that software, set the button to send an unused key such as <b>F13</b>–<b>F24</b>,
+          then record it here. You can add as many shortcuts as you like.</p>
+        <p id="linux-note" class="hint hidden"></p>
+      </div>
+    </section>
+
+    <!-- Options -->
+    <section class="page" id="page-options">
+      <header class="page-head">
+        <div><h1>Options</h1></div>
+      </header>
+      <div class="card">
+        <h3>Appearance</h3>
+        <div class="appearance">
+          <div class="sliders">
+            <label class="slider"><span>Size</span><input id="circle-size" type="range" min="52" max="120" step="2"><b id="circle-size-val"></b></label>
+            <label class="slider"><span>Opacity</span><input id="circle-opacity" type="range" min="30" max="100" step="5"><b id="circle-opacity-val"></b></label>
+            <button id="appearance-reset" class="btn ghost small" type="button">Reset</button>
+          </div>
+          <div class="preview-row" id="appearance-preview"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Clipboard history bubble</h3>
+        <div id="history-mode" class="radios"></div>
+        <div id="history-size-row" class="field-row">
+          <label for="history-size">Remember the last</label>
+          <input id="history-size" type="number" min="5" max="100" step="1">
+          <span>items</span>
+          <button id="clear-history" class="btn ghost small" type="button">Clear history</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>When you pick a bubble</h3>
+        <div class="radios">
+          <label class="radio"><input type="radio" name="pasteMode" value="paste"><span><b>Paste it right away</b><small>Orbit pastes into the app you were using.</small></span></label>
+          <label class="radio"><input type="radio" name="pasteMode" value="copy"><span><b>Only copy it</b><small>You paste it yourself with Ctrl+V.</small></span></label>
+        </div>
+        <label class="toggle"><input id="restore" type="checkbox"><span class="sw"></span><span>Put back what was on my clipboard afterwards</span></label>
+      </div>
+      <div class="card">
+        <h3>General</h3>
+        <div class="field-row theme-row">
+          <span>Theme</span>
+          <div class="seg" id="theme"><button type="button" data-t="system">System</button><button type="button" data-t="dark">Dark</button><button type="button" data-t="light">Light</button></div>
+        </div>
+        <label class="toggle"><input id="startup" type="checkbox"><span class="sw"></span><span>Start Atlas Orbit when I sign in</span></label>
+      </div>
+      <div class="card">
+        <h3>About</h3>
+        <div class="about-row">
+          <div>
+            <div class="about-name">Atlas Orbit <span id="about-version"></span></div>
+            <div id="update-status" class="hint" style="margin-top:4px"></div>
+          </div>
+          <button id="update-btn" class="btn" type="button">Check for updates</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Backup &amp; share</h3>
+        <p class="hint">Save your bubbles to a file, or load bubbles someone sent you (this replaces your current bubbles).</p>
+        <div class="row-actions">
+          <button id="export" class="btn" type="button">Export bubbles</button>
+          <button id="import" class="btn ghost" type="button">Import bubbles</button>
+        </div>
+        <div id="backup-msg" class="msg"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="settings.js"></script>
+</body>
+</html>

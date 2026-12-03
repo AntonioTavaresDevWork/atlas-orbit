@@ -1,36 +1,96 @@
 # Atlas Orbit
 
-Your saved snippets as circles around your mouse. Press the shortcut, click a circle, and it pastes.
+Your saved snippets as circles around your mouse. Press a shortcut, click a circle, and it pastes.
 
-## Download
+Keep your email, LinkedIn link, address, canned replies, images or files one click away, in any app,
+on Windows and Linux.
 
-Get the latest version from **[Releases](../../releases/latest)**:
+![Atlas Orbit settings](preview/settings-options.png)
 
-- **Windows:** `Atlas-Orbit-Setup-<version>.exe`. Run it. It installs for your user only (no admin rights needed) and starts right away. Windows may say "Windows protected your PC" because the app isn't signed: click **More info → Run anyway**.
-- **Linux (x64):** `Atlas-Orbit-<version>-x86_64.AppImage` (any distro: `chmod +x` it and run it) or `Atlas-Orbit-<version>-amd64.deb` (Ubuntu/Debian: `sudo apt install ./Atlas-Orbit-<version>-amd64.deb`).
+## Features
 
-Atlas Orbit lives in the system tray. Click the tray icon for settings, or right-click it to pause or quit.
+- **Radial palette** that opens around the cursor and stays put, so circles are easy to hit.
+- **Clipboard history** is always the first circle.
+- **Groups inside groups**: organize clips into nested rings.
+- **Four kinds of clip**: text, image, files (pasted as real files, like copying them in Explorer),
+  and **Pick a file**, which opens a searchable file picker and pastes your choice.
+- **Any shortcut**: key combos, F13–F24, macro and media keys, Mouse 4/5 side buttons, middle click,
+  wheel tilt. On Windows, Orbit swallows the trigger, so Win + V doesn't also open the Windows panel
+  and Mouse 4 doesn't go "back".
+- **Themes** (System / Dark / Light), circle size and opacity, paste right away or copy only,
+  restore the previous clipboard, start at sign-in.
+- **Export / import** your circles as JSON.
+- **Automatic updates** in the background.
 
-## Updates
+## Install
 
-Atlas Orbit checks for new versions by itself, downloads them in the background and asks you to restart when one is ready, and your circles and settings are kept. (On Linux this works for the AppImage; with the `.deb`, install the new `.deb` over the old one.) You can also check from the tray menu or from **Options → About**.
+Download from [Releases](https://github.com/AntonioTavaresDevWork/atlas-orbit/releases/latest).
+
+**Windows 10 / 11:** run `Atlas-Orbit-Setup-<version>.exe`. It installs for your user only (no admin
+rights needed) and starts right away. Windows may say *"Windows protected your PC"* because the app
+isn't signed: click **More info → Run anyway**.
+
+**Linux (x64):**
+- Ubuntu / Debian: `sudo apt install ./Atlas-Orbit-<version>-amd64.deb`, then open **Atlas Orbit**.
+- Any distro: `chmod +x Atlas-Orbit-<version>-x86_64.AppImage` and run it.
+
+Orbit lives in the system tray. Click the tray icon for settings; right-click it to pause or quit.
 
 ## Use
 
-- Press **Win + V** (Linux: **Super + V**, the ⌘ key on Mac keyboards). Circles appear around the mouse and stay where they are, so they're easy to click.
-- **Clipboard history** is always the first circle. Your clips and groups follow.
-- Click a group to open its circles, and click the center (×) to go back or close. Press `1`–`9` to pick by number and `Esc` to go back or close.
+- Press **Win + V** (Linux: **Super + V**). Circles appear around the mouse.
+- Click a group to open it and the center to go back. Press `1`–`9` to pick by number, `Esc` to go
+  back or close.
 - Right-click any circle to edit it.
-
-## Settings
-
-- **Bubbles:** clips and groups (groups can hold more groups). A clip pastes **text**, an **image**, **files** (the files themselves), or **Pick a file**, which opens a file picker and pastes what you choose. Each has a name, a color and an optional picture.
-- **Shortcut:** as many as you like. Any key or combination works, including F13–F24, media and macro keys, Mouse 4/5 side buttons, middle click, and wheel tilt (Windows). For mice with more buttons (MB6+), map the button to F13–F24 in the mouse's own software, then record it.
-- **Options:** theme (System / Dark / Light), circle size and opacity, history source, paste or only copy, restore the previous clipboard, start at sign-in, export/import your circles.
+- For mice with extra buttons (MB6+), map the button to F13–F24 in the mouse's own software, then
+  record it as a shortcut in Orbit.
 
 ### Linux notes
-- Atlas Orbit can't block a shortcut your desktop already uses (GNOME uses Super + V for notifications), so change it there or pick another shortcut.
-- On Wayland, add a custom shortcut in your desktop's Keyboard settings that runs `atlas-orbit --show`.
+- Orbit can't block a shortcut your desktop already uses. GNOME uses Super + V for notifications:
+  change that in GNOME's Keyboard settings or pick another shortcut.
+- On Wayland, add a custom desktop shortcut that runs `atlas-orbit --show`.
+
+## Updates
+
+Installed copies check for new versions on startup and every 6 hours, download them in the
+background and show **Restart to update** (tray menu, or Options → About). This works for the Windows
+installer and the Linux AppImage; `.deb` users install the new `.deb`.
+
+## Built with
+
+Electron · Node.js · native Windows keyboard and mouse hooks (koffi, in a worker thread) ·
+uiohook-napi on Linux · electron-builder + electron-updater · GitHub Releases.
+
+| folder | what it is |
+|---|---|
+| `src/main/` | Main process: tray, config, clipboard history, file clips, updates |
+| `src/main/input/` | Global shortcut capture: Windows low-level hooks (koffi worker), Linux uiohook |
+| `src/overlay/` | The circles around the cursor |
+| `src/settings/` | Settings window: bubbles, shortcuts, options |
+| `scripts/` | Icon generation, hook tests, Linux build in WSL, release script |
+
+## Build from source
+
+```bash
+npm install          # npm 11 asks to approve install scripts: approve electron and koffi
+npm start            # run from source
+npm run dist:win     # Windows installer in dist/
+npm run dist:linux   # AppImage + .deb in dist/ (on Linux or WSL)
+```
+
+Self-checks run against a throwaway profile and never press real keys:
+
+```bash
+ORBIT_USERDATA=/tmp/o ORBIT_SELFTEST=1 npx electron . --hidden    # 13 checks
+ORBIT_USERDATA=/tmp/o ORBIT_CLICKTEST=1 npx electron . --hidden   # 8 click/hover checks
+```
+
+Electron is pinned to 43.x on purpose: Electron 44 removed the clipboard image API that image clips use.
+
+## License
+
+MIT
 
 ---
-© Atlas
+
+Made by [Atlas](https://github.com/AntonioTavaresDevWork) · Antonio Tavares

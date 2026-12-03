@@ -1,0 +1,113 @@
+{
+  "name": "atlas-orbit",
+  "productName": "Atlas Orbit",
+  "version": "1.2.0",
+  "description": "Radial clipboard palette: your saved snippets in bubbles around the mouse.",
+  "homepage": "https://github.com/AntonioTavaresDevWork/atlas-orbit",
+  "desktopName": "atlas-orbit.desktop",
+  "main": "src/main/main.js",
+  "author": {
+    "name": "Atlas",
+    "email": "orbit@atlas.invalid"
+  },
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "icons": "electron scripts/make-icons.js",
+    "dist:win": "electron-builder --win nsis --x64 --publish never",
+    "dist:linux": "electron-builder --linux AppImage deb --x64 --publish never",
+    "release": "node scripts/release.js"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11",
+    "koffi": "^3.4.0",
+    "uiohook-napi": "^1.5.5"
+  },
+  "devDependencies": {
+    "electron": "^43.8.13",
+    "electron-builder": "^26.18.0"
+  },
+  "allowScripts": {
+    "koffi@3.4.0": true,
+    "uiohook-napi": false,
+    "electron-winstaller": false,
+    "electron": true
+  },
+  "build": {
+    "appId": "com.atlas.orbit",
+    "productName": "Atlas Orbit",
+    "asar": false,
+    "npmRebuild": false,
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "!**/*.map"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "createDesktopShortcut": false,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Atlas Orbit",
+      "artifactName": "Atlas-Orbit-Setup-${version}.exe",
+      "deleteAppDataOnUninstall": false,
+      "include": "build/installer.nsh"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility",
+      "icon": "build/icon.png",
+      "maintainer": "Atlas <orbit@atlas.invalid>",
+      "synopsis": "Atlas Orbit: radial clipboard palette",
+      "executableName": "atlas-orbit",
+      "artifactName": "Atlas-Orbit-${version}-${arch}.${ext}",
+      "syncDesktopName": true
+    },
+    "deb": {
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libuuid1",
+        "libsecret-1-0",
+        "libx11-xcb1",
+        "libxkbcommon-x11-0",
+        "libxkbfile1",
+        "libasound2t64 | libasound2",
+        "libgbm1",
+        "libdrm2"
+      ]
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "AntonioTavaresDevWork",
+        "repo": "atlas-orbit"
+      }
+    ]
+  }
+}

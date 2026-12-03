@@ -1,0 +1,4 @@
+provider: github
+owner: AntonioTavaresDevWork
+repo: atlas-orbit
+updaterCacheDirName: atlas-orbit-updater
