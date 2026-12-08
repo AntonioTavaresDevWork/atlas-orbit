@@ -12,7 +12,8 @@ on Windows and Linux.
 - **Radial palette** that opens around the cursor and stays put, so circles are easy to hit.
 - **Clipboard history** is always the first circle.
 - **Groups inside groups**: organize clips into nested rings.
-- **Four kinds of clip**: text, image, files (pasted as real files, like copying them in Explorer),
+- **Four kinds of clip**: text, image, files & folders (pasted as the real items, like copying them in
+  Explorer, or set to open them instead: files in their app, folders in the file manager),
   and **Pick a file**, which opens a searchable file picker and pastes your choice.
 - **Any shortcut**: key combos, F13–F24, macro and media keys, Mouse 4/5 side buttons, middle click,
   wheel tilt. On Windows, Orbit swallows the trigger, so Win + V doesn't also open the Windows panel
@@ -41,6 +42,7 @@ Orbit lives in the system tray. Click the tray icon for settings; right-click it
 - Press **Win + V** (Linux: **Super + V**). Circles appear around the mouse.
 - Click a group to open it and the center to go back. Press `1`–`9` to pick by number, `Esc` to go
   back or close.
+- Shift+click a files & folders circle to do its other action (open instead of paste, or the reverse).
 - Right-click any circle to edit it.
 - For mice with extra buttons (MB6+), map the button to F13–F24 in the mouse's own software, then
   record it as a shortcut in Orbit.
